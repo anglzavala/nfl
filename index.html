@@ -1,121 +1,72 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="A clean, quick look at the 2026 NFL season: playoff races, division leaders, and recent results." />
-  <meta name="theme-color" content="#f6f5f0" />
-  <title>Sunday Notes — The 2026 NFL Season</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <script src="script.js" defer></script>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#08111f" /><meta name="description" content="Interactive 2026 NFL season dashboard and playoff tracker." />
+  <title>NFL 2026 — Season Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><script src="script.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="wordmark" href="#home" aria-label="Sunday Notes home"><span class="mark">S</span> SUNDAY NOTES</a>
-    <nav aria-label="Main navigation">
-      <a href="#standings">Standings</a>
-      <a href="#storylines">The story so far</a>
-      <a href="#results">Recent scores</a>
-    </nav>
-    <span class="season-tag"><span class="live-dot"></span> 2026 SEASON</span>
+  <header class="nav">
+    <a class="brand" href="#top"><span class="shield">NFL</span><span>SEASON 26</span></a>
+    <nav><a class="active" href="#top">Overview</a><a href="#standings">Standings</a><a href="#leaders">Leaders</a><a href="#matchups">Matchups</a></nav>
+    <button class="nav-button" id="themeBtn" type="button" aria-label="Toggle contrast">◐</button>
   </header>
 
-  <main id="home">
-    <section class="hero page-width" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span>WEEK 13</span> · DECEMBER 1, 2026</p>
-        <h1 id="hero-title">The season<br />is getting <em>serious.</em></h1>
-        <p class="hero-intro">Eleven weeks down. The playoff picture is starting to take shape—and there’s still plenty to play for.</p>
-        <a class="text-link" href="#standings">Take a look at the races <span aria-hidden="true">↘</span></a>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-main">
+          <p class="kicker"><span class="pulse"></span> Week 13 · December 1</p>
+          <h1>THE RACE<br><em>IS ON.</em></h1>
+          <p class="hero-copy">Division races are tightening, stars are stacking records, and every December result reshapes the road to the postseason.</p>
+          <div class="hero-actions"><a class="primary" href="#standings">Explore standings <span>→</span></a><button class="ghost" id="playoffBtn" type="button">Playoff snapshot</button></div>
+        </div>
+        <aside class="headline-card">
+          <div class="card-label"><span>TOP OF THE TABLE</span><span>W–L</span></div>
+          <button class="team-row" type="button" data-team="49ers"><span class="rank">01</span><span class="team-logo sf">SF</span><span class="team-name"><b>San Francisco</b><small>West leaders</small></span><strong>10–1</strong></button>
+          <button class="team-row" type="button" data-team="Bills"><span class="rank">02</span><span class="team-logo buf">BUF</span><span class="team-name"><b>Buffalo</b><small>East leaders</small></span><strong>10–1</strong></button>
+          <button class="team-row" type="button" data-team="Bears"><span class="rank">03</span><span class="team-logo chi">CHI</span><span class="team-name"><b>Chicago</b><small>North leaders</small></span><strong>9–2</strong></button>
+        </aside>
       </div>
-      <div class="hero-note" aria-label="Teams with the best records">
-        <div class="note-top"><span>THE TEAMS TO CATCH</span><span class="note-arrow">↗</span></div>
-        <div class="record-feature"><span class="team-symbol red">SF</span><div><strong>San Francisco</strong><small>NFC · 4 straight wins</small></div><b>10–1</b></div>
-        <div class="record-feature"><span class="team-symbol blue">BUF</span><div><strong>Buffalo</strong><small>AFC · 7 straight wins</small></div><b>10–1</b></div>
-        <p class="note-foot">Best records in the league</p>
-      </div>
-      <div class="hero-index">01 <span>—</span> 04</div>
+      <div class="ticker"><span>LIVE SNAPSHOT</span><b>49ers</b><i>10–1</i><b>Bills</b><i>10–1</i><b>Jaguars</b><i>+137 diff</i><b>Playoff race</b><i>Heating up</i></div>
     </section>
 
-    <section class="standings-section section-pad" id="standings">
-      <div class="page-width">
-        <div class="section-heading">
-          <div><p class="eyebrow">THE PLAYOFF PICTURE</p><h2>Who’s in front?</h2></div>
-          <p class="heading-aside">Division leaders, as the race stands<br />heading into December.</p>
-        </div>
-        <div class="filter-row" role="group" aria-label="Filter division standings">
-          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All divisions</button>
-          <button class="filter-btn" type="button" data-filter="AFC" aria-pressed="false">AFC</button>
-          <button class="filter-btn" type="button" data-filter="NFC" aria-pressed="false">NFC</button>
-          <span class="standings-caption">LEADERS BY DIVISION</span>
-        </div>
-        <div class="division-grid" id="divisionGrid" aria-live="polite"></div>
-        <p class="fine-print">Records shown are a snapshot of the season and may change with each game.</p>
-      </div>
+    <section class="section" id="standings">
+      <div class="section-head"><div><p class="kicker dark">THE TABLE</p><h2>Division leaders</h2></div><div class="tabs" role="group" aria-label="Conference filter"><button class="tab active" data-conference="ALL">All</button><button class="tab" data-conference="AFC">AFC</button><button class="tab" data-conference="NFC">NFC</button></div></div>
+      <div class="standings-grid" id="standingsGrid"></div>
     </section>
 
-    <section class="story-section section-pad" id="storylines">
-      <div class="page-width">
-        <div class="section-heading">
-          <div><p class="eyebrow">THE SEASON SO FAR</p><h2>Three things to watch.</h2></div>
-          <p class="heading-aside">The late-season storylines<br />worth keeping an eye on.</p>
-        </div>
-        <div class="story-grid">
-          <article class="story-card story-feature">
-            <span class="story-number">01 / THE STANDARD</span>
-            <div class="story-graphic" aria-hidden="true"><span>10</span><span class="graphic-dash">—</span><span>1</span></div>
-            <h3>Two teams at the top.</h3>
-            <p>San Francisco and Buffalo share the league’s best record. Both have put together long winning streaks at just the right time.</p>
-            <div class="story-tags"><span>NFC · 49ERS</span><span>AFC · BILLS</span></div>
-          </article>
-          <article class="story-card">
-            <span class="story-number">02 / THE SURGE</span>
-            <div class="mini-stat">+137 <span>POINT DIFFERENTIAL</span></div>
-            <h3>Jacksonville is making noise.</h3>
-            <p>The Jaguars lead the league in point differential and have built a strong position in the AFC South.</p>
-            <span class="story-bottom">JACKSONVILLE JAGUARS <span>↗</span></span>
-          </article>
-          <article class="story-card">
-            <span class="story-number">03 / THE RACE</span>
-            <div class="race-bars" aria-label="Three close division races"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <h3>No room to coast.</h3>
-            <p>The NFC North and AFC West remain tight, with multiple teams still within striking distance of the division lead.</p>
-            <span class="story-bottom">EVERY GAME COUNTS <span>↗</span></span>
-          </article>
-        </div>
+    <section class="spotlight">
+      <div class="spotlight-visual"><span class="giant-number">137</span><span class="stat-label">JAGUARS<br>POINT DIFF.</span><div class="field-lines"></div></div>
+      <div class="spotlight-copy"><p class="kicker">THE BIG STORY</p><h2>Jacksonville<br>is making a run.</h2><p>The Jaguars own the league’s largest point differential, pairing an explosive offense with a defense that has repeatedly turned leads into comfortable wins.</p><div class="mini-stats"><div><b>8–3</b><span>RECORD</span></div><div><b>+137</b><span>DIFF.</span></div><div><b>1st</b><span>AFC SOUTH</span></div></div></div>
+    </section>
+
+    <section class="section" id="leaders">
+      <div class="section-head"><div><p class="kicker dark">THE NUMBERS</p><h2>League leaders</h2></div><div class="league-stats"><span>SEASON</span><b>2026</b></div></div>
+      <div class="leaders-grid">
+        <article class="leader-card"><div class="leader-top"><span>PASSING YARDS</span><span>01</span></div><div class="leader-body"><span class="avatar dak">DP</span><div><small>QUARTERBACK</small><h3>Dak Prescott</h3><p>Dallas Cowboys</p></div><strong id="passCount">0</strong></div><div class="bar"><i style="width:92%"></i></div></article>
+        <article class="leader-card"><div class="leader-top"><span>RUSHING YARDS</span><span>02</span></div><div class="leader-body"><span class="avatar gibbs">JG</span><div><small>RUNNING BACK</small><h3>Jahmyr Gibbs</h3><p>Detroit Lions</p></div><strong id="rushCount">0</strong></div><div class="bar"><i style="width:86%"></i></div></article>
+        <article class="leader-card"><div class="leader-top"><span>RECEIVING YARDS</span><span>03</span></div><div class="leader-body"><span class="avatar jsn">JSN</span><div><small>WIDE RECEIVER</small><h3>Jaxon Smith-Njigba</h3><p>Seattle Seahawks</p></div><strong id="recCount">0</strong></div><div class="bar"><i style="width:89%"></i></div></article>
       </div>
     </section>
 
-    <section class="results-section section-pad" id="results">
-      <div class="page-width results-layout">
-        <div class="section-heading results-heading">
-          <div><p class="eyebrow">AROUND THE LEAGUE</p><h2>Recent scores.</h2></div>
-          <p class="heading-aside">A few results from the<br />latest week of action.</p>
-        </div>
-        <div class="scores-list">
-          <div class="score-row"><span class="week-label">WEEK 12</span><span class="score-team"><b>SF</b> San Francisco</span><strong class="score">13 <i>—</i> 5</strong><span class="score-team loser"><b>BUF</b> Buffalo</span><span class="result-note">DEFENSIVE BATTLE</span></div>
-          <div class="score-row"><span class="week-label">WEEK 12</span><span class="score-team"><b>DET</b> Detroit</span><strong class="score">39 <i>—</i> 35</strong><span class="score-team loser"><b>CHI</b> Chicago</span><span class="result-note">NORTH SHOWDOWN</span></div>
-          <div class="score-row"><span class="week-label">WEEK 12</span><span class="score-team"><b>DAL</b> Dallas</span><strong class="score">38 <i>—</i> 10</strong><span class="score-team loser"><b>PHI</b> Philadelphia</span><span class="result-note">DIVISIONAL WIN</span></div>
-          <div class="score-row"><span class="week-label">WEEK 12</span><span class="score-team"><b>PIT</b> Pittsburgh</span><strong class="score">27 <i>—</i> 9</strong><span class="score-team loser"><b>NO</b> New Orleans</span><span class="result-note">STEELERS ROLL</span></div>
-          <div class="score-row"><span class="week-label">WEEK 12</span><span class="score-team"><b>CIN</b> Cincinnati</span><strong class="score">19 <i>—</i> 16</strong><span class="score-team loser"><b>WAS</b> Washington</span><span class="result-note">DOWN TO THE WIRE</span></div>
-        </div>
-      </div>
+    <section class="section matchups" id="matchups">
+      <div class="section-head"><div><p class="kicker dark">AROUND THE LEAGUE</p><h2>Recent results</h2></div><button class="ghost dark-ghost" id="shuffleBtn" type="button">Shuffle results ↻</button></div>
+      <div class="scoreboard" id="scoreboard"></div>
     </section>
 
-    <section class="closing page-width">
-      <span class="closing-ball" aria-hidden="true">✳</span>
-      <div><p class="eyebrow">THE ROAD TO THE PLAYOFFS</p><h2>December changes everything.</h2></div>
-      <p>Every snap matters from here.<br />See you next Sunday.</p>
+    <section class="playoff-section">
+      <div><p class="kicker">POSTSEASON PROJECTED FIELD</p><h2>Who is in<br>right now?</h2></div>
+      <div class="conference-field"><div class="field-label">AFC <span>7 TEAMS</span></div><div class="field-teams" id="afcField"></div></div>
+      <div class="conference-field"><div class="field-label">NFC <span>7 TEAMS</span></div><div class="field-teams" id="nfcField"></div></div>
     </section>
   </main>
 
-  <footer class="footer page-width">
-    <a class="wordmark" href="#home"><span class="mark">S</span> SUNDAY NOTES</a>
-    <p>Independent season snapshot · December 1, 2026</p>
-    <div class="sources"><span>DATA &amp; SOURCES</span><a href="https://champsorchumps.us/summary/nfl/2026" target="_blank" rel="noreferrer">Season standings ↗</a><a href="https://www.footballdb.com/seasons/nfl/2026" target="_blank" rel="noreferrer">Schedule &amp; results ↗</a></div>
-  </footer>
+  <footer><a class="brand" href="#top"><span class="shield">NFL</span><span>SEASON 26</span></a><p>Interactive season snapshot · December 1, 2026</p><div><a href="https://sports.yahoo.com/nfl/standings/" target="_blank" rel="noreferrer">Standings source ↗</a><a href="https://www.footballdb.com/seasons/nfl/2026" target="_blank" rel="noreferrer">Results source ↗</a></div></footer>
+
+  <dialog id="playoffDialog"><button class="dialog-close" id="closeDialog" aria-label="Close">×</button><p class="kicker dark">CURRENT PLAYOFF PICTURE</p><h2>Lock the field.</h2><p>The Bills, Bengals, Jaguars and Broncos lead the AFC. The 49ers, Bears, Giants and Panthers lead the NFC. Wild-card races remain especially tight in both conferences.</p><a class="primary" href="#matchups">View recent results</a></dialog>
 </body>
 </html>
